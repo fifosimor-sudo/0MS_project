@@ -1,0 +1,136 @@
+DATA BEFORE CLEANING
+number of rows: 12250, number of columns: 23
+
+COLUMN TYPES AND NON-NULL VALUES
+<class 'pandas.DataFrame'>
+RangeIndex: 12250 entries, 0 to 12249
+Data columns (total 23 columns):
+ #   Column                 Non-Null Count  Dtype  
+---  ------                 --------------  -----  
+ 0   id                     12250 non-null  int64  
+ 1   year                   12250 non-null  int64  
+ 2   overall_pick           12250 non-null  int64  
+ 3   team                   12249 non-null  str    
+ 4   player                 12250 non-null  str    
+ 5   nationality            12246 non-null  str    
+ 6   position               12223 non-null  str    
+ 7   age                    8291 non-null   float64
+ 8   to_year                5246 non-null   float64
+ 9   amateur_team           12250 non-null  str    
+ 10  games_played           5246 non-null   float64
+ 11  goals                  5246 non-null   float64
+ 12  assists                5246 non-null   float64
+ 13  points                 5246 non-null   float64
+ 14  plus_minus             5234 non-null   float64
+ 15  penalties_minutes      5246 non-null   float64
+ 16  goalie_games_played    490 non-null    float64
+ 17  goalie_wins            488 non-null    float64
+ 18  goalie_losses          488 non-null    float64
+ 19  goalie_ties_overtime   488 non-null    float64
+ 20  save_percentage        488 non-null    float64
+ 21  goals_against_average  490 non-null    float64
+ 22  point_shares           5246 non-null   float64
+dtypes: float64(15), int64(3), str(5)
+memory usage: 2.1 MB
+
+MISSING VALUES IN EACH COLUMN
+id                           0
+year                         0
+overall_pick                 0
+team                         1
+player                       0
+nationality                  4
+position                    27
+age                       3959
+to_year                   7004
+amateur_team                 0
+games_played              7004
+goals                     7004
+assists                   7004
+points                    7004
+plus_minus                7016
+penalties_minutes         7004
+goalie_games_played      11760
+goalie_wins              11762
+goalie_losses            11762
+goalie_ties_overtime     11762
+save_percentage          11762
+goals_against_average    11760
+point_shares              7004
+
+DUPLICATED ROWS
+0
+
+BASIC STATISTICS OF NUMERIC COLUMNS
+             id      year  overall_pick      age  to_year  games_played    goals  assists   points  plus_minus  penalties_minutes  goalie_games_played  goalie_wins  goalie_losses  goalie_ties_overtime  save_percentage  goals_against_average  point_shares
+count  12250.00  12250.00      12250.00  8291.00  5246.00       5246.00  5246.00  5246.00  5246.00     5234.00            5246.00               490.00       488.00         488.00                488.00           488.00                 490.00       5246.00
+mean    6125.50   1996.25        116.63    18.68  2004.22        305.38    50.86    85.04   135.90       -2.28             245.28               181.30        77.97          69.20                 21.32             0.89                   3.38         17.36
+std     3536.41     14.73         72.03     1.33    14.30        346.75    94.06   144.25   232.82       51.25             409.17               229.95       109.05          85.68                 28.48             0.05                   1.80         29.12
+min        1.00   1963.00          1.00    16.00  1968.00          1.00     0.00     0.00     0.00     -257.00               0.00                 1.00         0.00           0.00                  0.00             0.50                   0.00        -10.10
+25%     3063.25   1984.00         55.00    18.00  1993.00         25.00     0.00     2.00     3.00      -17.00               8.00                 7.00         2.00           3.00                  1.00             0.88                   2.71          0.10
+50%     6125.50   1996.00        112.00    18.00  2006.00        151.50     9.00    18.00    28.00       -2.00              65.00                74.00        23.50          32.00                  9.00             0.90                   3.10          3.30
+75%     9187.75   2008.00        174.00    19.00  2017.75        521.00    56.00   107.00   166.00        1.00             311.00               294.00       117.00         112.25                 33.00             0.91                   3.70         22.40
+max    12250.00   2022.00        293.00    37.00  2022.00       1779.00   780.00  1249.00  1921.00      722.00            3971.00              1266.00       691.00         397.00                154.00             1.00                  27.27        242.70
+
+CLEANED DATA
+number of rows: 10486, number of columns: 9
+
+TARGET - PLAYER PLAYED AT LEAST 100 GAMES
+        players  share
+target                
+0          7661   0.73
+1          2825   0.27
+
+CORRELATION MATRIX
+               year  overall_pick  draft_size  pick_relative  target
+year           1.00          0.14        0.41          -0.00   -0.00
+overall_pick   0.14          1.00        0.33           0.92   -0.38
+draft_size     0.41          0.33        1.00          -0.01   -0.06
+pick_relative -0.00          0.92       -0.01           1.00   -0.40
+target        -0.00         -0.38       -0.06          -0.40    1.00
+
+SUCCESS RATE BY POSITION
+          count  mean
+position             
+D          3400  0.26
+F          6044  0.28
+G          1042  0.21
+
+SUCCESS RATE BY OVERALL PICK
+              count  mean
+overall_pick             
+(0, 10]         514  0.84
+(10, 30]        977  0.63
+(30, 60]       1379  0.38
+(60, 100]      1823  0.26
+(100, 300]     5793  0.13
+
+SUCCESS RATE BY THE LEAGUE
+                count  mean
+league                     
+OHL              2213  0.34
+WHL              1896  0.30
+QMJHL            1077  0.26
+other             890  0.22
+US High school    840  0.15
+WCHA              367  0.28
+ECAC              329  0.14
+Russia            323  0.28
+USHL              285  0.24
+CCHA              273  0.27
+Sweden            268  0.37
+Czech             244  0.31
+Sweden Jr.        212  0.23
+Finland           205  0.33
+Finland Jr.       131  0.18
+H-East            127  0.28
+Sweden-2          117  0.32
+Russia-2          107  0.12
+Russia-3           96  0.08
+BCHL               95  0.20
+AJHL               86  0.23
+Czech Jr.          85  0.24
+USDP/NAHL          57  0.21
+USDP/USHL          55  0.53
+BCJHL              54  0.17
+SJHL               54  0.15

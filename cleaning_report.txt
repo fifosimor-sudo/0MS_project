@@ -1,0 +1,11 @@
+Original dataset: 12250 rows
+
+Removed invalid or forfeited picks: 4 picks
+Removed players without position: 23 players
+Removed players drafted after the year 2014: 1737 players
+
+Filled missing games_played with 0: 5700 players
+Filled missing goalie_games_played with 0: 10032 players
+Merged High schools from different states from US into one category: 840 players
+Merged leagues with less than 50 players drafted into 'other': 120 leagues
+Final dataset: 10486 rows
