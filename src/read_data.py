@@ -1,9 +1,11 @@
 import pandas as pd
+from pathlib import Path
 
 file_report = open("cleaning_report.txt", "w", encoding = "utf-8")
 file_stats = open("data_stats.txt", "w", encoding = "utf-8")
 
-data = pd.read_csv("data/nhldraft.csv")
+project_dir = Path(__file__).resolve().parent.parent
+data = pd.read_csv(project_dir / "data" / "nhldraft.csv")
 file_report.write(f"Original dataset: {len(data)} rows\n\n")
 
 file_stats.write("DATA BEFORE CLEANING\n")
