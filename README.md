@@ -8,7 +8,7 @@ draft information whether a drafted player will play at least 100 NHL games.
 ## Requirements
 
 ```
-pip install pandas scikit-learn
+pip install pandas scikit-learn matplotlib
 ```
 
 ## How to run
