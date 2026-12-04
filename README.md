@@ -18,3 +18,9 @@ python src/models.py
 ```
 
 Results are written to `cleaning_report.txt`, `data_stats.txt` and `model_results.txt`.
+
+To create the graphs for the poster (saved to `poster_graphs/`):
+
+```
+python src/poster_graphs.py
+```
