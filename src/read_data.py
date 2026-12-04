@@ -1,10 +1,11 @@
 import pandas as pd
 from pathlib import Path
 
-file_report = open("cleaning_report.txt", "w", encoding = "utf-8")
-file_stats = open("data_stats.txt", "w", encoding = "utf-8")
-
 project_dir = Path(__file__).resolve().parent.parent
+
+file_report = open(project_dir / "cleaning_report.txt", "w", encoding = "utf-8")
+file_stats = open(project_dir / "data_stats.txt", "w", encoding = "utf-8")
+
 data = pd.read_csv(project_dir / "data" / "nhldraft.csv")
 file_report.write(f"Original dataset: {len(data)} rows\n\n")
 
@@ -35,14 +36,14 @@ file_report.write(f"Removed players without position: {missing_position.sum()} p
 data = data[~missing_position]
 
 # deleting all the players drafted after year 2014, because they did not have enough time to play
-# 100 games in the NHL (covid seasons 2019/20 and 2020/21 were shortened, so it is better to delete
-#  them and model will learn only trustable data 
+# 100 games in the NHL (covid seasons 2019/20 and 2020/21 were shortened), so it is better to delete
+# them and model will learn only trustable data
 late_draft_results = data["year"] > 2014
 file_report.write(f"Removed players drafted after the year 2014: {late_draft_results.sum()} players\n\n")
 data = data[~late_draft_results]
 
 file_report.write(f"Filled missing games_played with 0: {data['games_played'].isna().sum()} players\n")
-file_report.write(f"Filled missing goalie_games_played with 0: {data['goalie_games_played'].isna().sum()} players\n")
+file_report.write(f"Filled missing goalie_games_played with 0: {data['goalie_games_played'].isna().sum()} players\n\n")
 data["games_played"] = data["games_played"].fillna(0)
 data["goalie_games_played"] = data["goalie_games_played"].fillna(0)
 
@@ -87,13 +88,13 @@ data["league"] = data["league"].replace({
 
 # merging High schools from different states in US into one category
 high_school = data["league"].str.startswith("High-")
-file_report.write(f"Merged High schools from different states from US into one category: {high_school.sum()} players\n")
+file_report.write(f"Merged High schools from different states in the US into one category: {high_school.sum()} players\n")
 data.loc[high_school, "league"] = "US High school"
 
 # justifying leagues, from where are not many players drafted, so the poster is cleaner
 number_of_players_from_league = data["league"].value_counts()
 few_players_from_the_league = number_of_players_from_league[number_of_players_from_league < 50].index
-file_report.write(f"Merged leagues with less than 50 players drafted into 'other': {len(few_players_from_the_league)} leagues\n")
+file_report.write(f"Merged leagues with less than 50 players drafted into 'other': {len(few_players_from_the_league)} leagues\n\n")
 data.loc[data["league"].isin(few_players_from_the_league), "league"] = "other"
 
 # deleting columns from dataset that are not important
@@ -135,6 +136,11 @@ file_stats.write("SUCCESS RATE BY THE LEAGUE\n")
 file_stats.write(data.groupby("league")["target"].agg(["count", "mean"]).round(2).sort_values("count", ascending = False).to_string() + "\n")
 
 data = data.drop(columns = ["draft_size", "pick_relative"])
-file_report.write(f"Final dataset: {len(data)} rows")
+file_report.write(f"Final dataset: {len(data)} rows\n")
 file_report.close()
 file_stats.close()
+
+print("Data were loaded, cleaned and prepared.")
+print(f"  - cleaning steps:  {project_dir / 'cleaning_report.txt'}")
+print(f"  - data statistics: {project_dir / 'data_stats.txt'}")
+print()

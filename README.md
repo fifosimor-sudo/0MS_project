@@ -1,2 +1,20 @@
-# 0MS
-project for  BUT project for 0MS
+# NHL Draft – will the player play at least 100 NHL games?
+
+Project for the course Mathematical Software (0MS), VUT Brno.
+
+Three models (decision tree, random forest, logistic regression) predict from
+draft information whether a drafted player will play at least 100 NHL games.
+
+## Requirements
+
+```
+pip install pandas scikit-learn
+```
+
+## How to run
+
+```
+python src/models.py
+```
+
+Results are written to `cleaning_report.txt`, `data_stats.txt` and `model_results.txt`.

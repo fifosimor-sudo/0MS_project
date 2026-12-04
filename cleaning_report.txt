@@ -6,6 +6,8 @@ Removed players drafted after the year 2014: 1737 players
 
 Filled missing games_played with 0: 5700 players
 Filled missing goalie_games_played with 0: 10032 players
-Merged High schools from different states from US into one category: 840 players
+
+Merged High schools from different states in the US into one category: 840 players
 Merged leagues with less than 50 players drafted into 'other': 120 leagues
+
 Final dataset: 10486 rows
